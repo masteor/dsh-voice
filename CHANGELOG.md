@@ -1,3 +1,8 @@
+## Unreleased (masteor fork)
+
+### Fixed
+- **Settings save rejected on DSH 0.2.x**: `makeVolatile()` in `lib/index.js` started with `typeof schema !== 'object'`, but schemastery schemas are callable functions, so the guard returned `BaseConfig` unchanged and `Config` declared no volatile fields. The profile-backed settings service (`ctx.settings`, `settings.replace`) then refused every write with `Plugin entry "dsh-voice" has no volatile fields` and the settings page showed "Some fields were not saved —: ...". The guard now accepts callable schemas, clones each child schema before `.volatile()` (leaving `BaseConfig` plain for validation/default projection), keeps the root `default`/`description` metadata, and is idempotent on repeated calls.
+
 # Changelog
 
 ## 0.9.44 - 2026-10-26
